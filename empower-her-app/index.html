@@ -2,472 +2,489 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Empower Her booking app</title>
-<meta name="claude:search" content="A clickable phone prototype of a class-booking app for a women-only fitness studio. Browse a week of strength and boxing classes, book a spot from a bottom sheet, and watch a live countdown to your next class. Black and hot-pink design with a stats passport and a lock-screen widget mock-up, in the spirit of a flight-tracker app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E0D0F">
+<title>Empower Her Club booking app</title>
+<meta name="description" content="A clickable phone prototype of the Empower Her Club booking app: browse Fatima's strength and boxing classes, book with credits, join a waitlist and check in.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--ink:#0C0A10;--ink2:#151020;--card:#17121F;--card2:#1E1728;--plum:#241634;--text:#F7F2F6;--t2:#B8AEC2;--t3:#7E7490;--line:rgba(255,255,255,.1);--pink:#E41F90;--hot:#FF56B4;--soft:rgba(228,31,144,.16);--citrus:#FFD166;--lilac:#B69CFF;--ease:cubic-bezier(.2,.75,.25,1);--disp:"Bricolage Grotesque","Plus Jakarta Sans",system-ui,sans-serif}
+:root{color-scheme:dark;--bg:#0E0D0F;--ink:#0E0D0F;--text:#F4EFEA;--t2:#ABA3AE;--dim:#3A353D;--bar:#6E6772;--card:#1A181C;--seg:#1F1C22;--line:rgba(244,239,234,.14);--pink:#E41F90;--hot:#FF56B4;--ease:cubic-bezier(.2,.75,.25,1)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:#07060A;color:var(--text);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-button:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
-.stage{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:48px;padding:32px max(16px,4vw);background:radial-gradient(900px 600px at 70% 10%,rgba(228,31,144,.22),transparent 60%),radial-gradient(700px 500px at 10% 90%,rgba(36,22,52,.9),transparent 70%),#07060A}
-.intro{justify-self:end;max-width:340px}
-.intro h1{font:800 44px/1.05 var(--disp);margin:14px 0 12px;letter-spacing:-.02em}
+body{margin:0;background:#060507;color:var(--text);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",Roboto,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+a{color:var(--hot)}
+.d{font-family:"Big Shoulders Display","Arial Narrow",sans-serif;text-transform:uppercase}
+
+/* stage */
+.stage{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:56px;padding:32px max(16px,4vw)}
+.intro{justify-self:end;max-width:330px}
+.intro img{width:72px;display:block}
+.intro h1{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:64px;line-height:.86;text-transform:uppercase;margin:18px 0 14px}
+.intro h1 span{color:var(--pink)}
 .intro p{color:var(--t2);margin:0 0 10px}
-.intro small{color:var(--t3);font-size:13px}
-.logo{width:120px;height:auto;display:block}
-.brand{display:flex;align-items:center;gap:10px;font:700 15px/1.1 var(--disp)}
-.brand span{color:var(--t2);font-weight:600}
-.legend{justify-self:start;max-width:280px;color:var(--t2);font-size:14px}
-.legend li{margin-bottom:8px}
+.intro small{color:var(--bar);font-size:13px}
+.legend{justify-self:start;max-width:260px;color:var(--t2);font-size:14px;padding-left:18px}
+.legend li{margin-bottom:10px}
 .legend b{color:var(--text)}
-@media(max-width:1100px){.stage{grid-template-columns:1fr;justify-items:center;gap:24px}.intro{justify-self:center;text-align:center}.intro .logo{margin:0 auto}.legend{display:none}}
-@media(max-width:480px){.stage{padding:0}.intro{display:none}}
+@media(max-width:1100px){.stage{grid-template-columns:1fr;justify-items:center;gap:24px}.intro{justify-self:center;text-align:center}.intro img{margin:0 auto}.legend{display:none}}
 
 /* phone */
-.phone{width:390px;height:812px;border-radius:54px;padding:12px;background:linear-gradient(150deg,#3a2f45,#120e18 40%,#2a2233);box-shadow:0 0 0 2px #2c2434,0 40px 80px rgba(0,0,0,.6),0 0 120px rgba(228,31,144,.18);position:relative}
-.screen{position:relative;width:100%;height:100%;border-radius:43px;overflow:hidden;background:var(--ink);display:flex;flex-direction:column}
-@media(max-width:480px){.phone{width:100vw;height:100dvh;border-radius:0;padding:0;box-shadow:none;background:var(--ink)}.screen{border-radius:0}}
-.sbar{height:50px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 34px;font:600 15px/1 "Plus Jakarta Sans",sans-serif;position:relative;z-index:3}
-.notch{position:absolute;left:50%;top:10px;width:120px;height:34px;border-radius:20px;background:#000;transform:translateX(-50%)}
-.sicons{display:flex;gap:6px;align-items:center}
-.views{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding:6px 18px 110px}
+.phone{width:390px;height:844px;border-radius:56px;padding:11px;background:#1C1A1E;box-shadow:0 0 0 1px #2A272D,0 40px 90px rgba(0,0,0,.7)}
+.screen{position:relative;width:100%;height:100%;border-radius:46px;overflow:hidden;background:var(--bg);isolation:isolate}
+.sbar{position:absolute;top:0;left:0;right:0;height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 32px 0 36px;font-weight:600;font-size:15px;z-index:20;pointer-events:none}
+.sbar::after{content:"";position:absolute;left:50%;top:11px;width:118px;height:33px;border-radius:20px;background:#000;transform:translateX(-50%)}
+@media(max-width:480px){
+  body{background:var(--bg)}
+  .stage{padding:0;display:block}.intro{display:none}
+  .phone{width:100vw;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none;background:var(--bg)}
+  .screen{border-radius:0}.sbar{display:none}
+}
+.views{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:max(50px,env(safe-area-inset-top)) 0 110px;scrollbar-width:none;overscroll-behavior:contain}
 .views::-webkit-scrollbar{display:none}
-.view{display:none;animation:fade .35s var(--ease)}
-.view.on{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.view{display:none}
+.view.on{display:block;animation:fade .3s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pad{padding:0 20px}
+.sub{margin:22px 20px 10px;font-size:15px;font-weight:600;color:var(--t2)}
+.title{margin:8px 20px 0;font-size:34px;line-height:40px;font-weight:700;letter-spacing:-.4px}
 
-h2{font:800 30px/1.05 var(--disp);margin:6px 0 16px;letter-spacing:-.02em}
-h3{font:700 18px/1.2 var(--disp);margin:24px 0 12px}
-.top{display:flex;gap:12px;align-items:center;margin:4px 0 14px}
-.hmark{width:34px;height:auto;flex:none}
-.hello{color:var(--t2);font-size:14px}
-.avatar{width:40px;height:40px;border-radius:50%;background:var(--plum);border:2px solid var(--pink);display:grid;place-items:center;font:700 15px var(--disp)}
+/* home */
+.top{display:flex;align-items:center;gap:12px;padding:8px 20px 0}
+.top img{width:34px;height:40px;object-fit:contain}
+.top h1{margin:0;flex:1;font-size:27px;line-height:34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;letter-spacing:-.4px}
+.round{width:44px;height:44px;border-radius:22px;border:1px solid rgba(244,239,234,.18);display:grid;place-items:center;position:relative}
+.round .dot{position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:50%;background:var(--pink);border:2px solid var(--bg)}
+.hero{position:relative;background:var(--pink);color:var(--ink);padding:18px 20px 16px;cursor:pointer}
+.hero .fig{position:absolute;right:10px;top:14px}
+.hero .big{font-weight:900;line-height:.82;letter-spacing:-1px}
+.hero .rest{font-size:38px;line-height:.9;font-weight:900}
+.hero .when{margin-top:10px;font-size:24px;line-height:26px;font-weight:800}
+.hero .with{margin-top:4px;font-size:15px;line-height:20px;font-weight:500}
+.hero .cd{margin-top:10px;font-size:15px;font-weight:600}
+.hero .cd b{font-family:"Big Shoulders Display",sans-serif;font-size:30px;font-weight:900;font-variant-numeric:tabular-nums;margin-left:4px}
+.hero .foot{margin-top:12px;padding-top:12px;border-top:1.5px solid rgba(14,13,15,.35);display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;line-height:20px;font-weight:600}
+.hero .foot span{font-weight:500}
+.obtn{height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--ink);color:var(--ink);font-size:15px;font-weight:700;white-space:nowrap;flex:none}
+.obtn.solid{background:var(--ink);color:var(--hot)}
+.hero.empty{cursor:default}
+.credits{margin:18px 20px 0;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.credits .row1{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.credits .n{font-size:44px;line-height:44px;font-weight:900}
+.credits .exp{font-size:15px;color:var(--hot);font-weight:600}
+.barbell{margin-top:12px;height:48px;display:flex;align-items:center}
+.barbell .cap{width:10px;height:18px;background:var(--bar);border-radius:2px;flex:none}
+.barbell .sl{width:6px;height:4px;background:var(--bar);flex:none}
+.barbell .pl{display:flex;gap:3px;align-items:center}
+.barbell .pl i{width:11px;height:44px;border-radius:3px;background:var(--text);transition:transform .4s var(--ease),opacity .4s}
+.barbell .pl i.p{background:var(--pink)}
+.barbell .pl i.gone{background:none;border:1.5px dashed var(--pink)}
+.barbell .rod{flex:1;height:4px;background:var(--bar)}
 
-/* hero */
-.hero{border-radius:28px;padding:20px;background:linear-gradient(160deg,#2a1033 0%,#1a0f22 55%,#140d1a 100%);border:1.5px solid rgba(228,31,144,.55);position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,86,180,.35),transparent 65%)}
-.hrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;position:relative;z-index:1}
-.lbl{font-size:13px;color:var(--t2)}
-.hname{font:800 26px/1.05 var(--disp);margin:4px 0 2px;letter-spacing:-.01em}
-.count{font:800 52px/1 var(--disp);letter-spacing:-.03em;margin:18px 0 2px;font-variant-numeric:tabular-nums;position:relative;z-index:1}
-.count i{font-style:normal;color:var(--hot)}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 18px;position:relative;z-index:1}
-.facts div{background:rgba(255,255,255,.05);border-radius:16px;padding:10px 12px}
-.facts b{display:block;font:700 17px/1.2 var(--disp)}
-.facts span{font-size:13px;color:var(--t2)}
-.track{position:relative;z-index:1;margin:4px 4px 6px}
-.rail{height:6px;border-radius:6px;background:rgba(255,255,255,.1);position:relative}
-.fill{position:absolute;inset:0 auto 0 0;border-radius:6px;background:linear-gradient(90deg,var(--pink),var(--hot));transition:width .6s var(--ease)}
-.knob{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,86,180,.35);transition:left .6s var(--ease)}
-.stops{display:flex;justify-content:space-between;margin-top:10px;font-size:13px;color:var(--t3)}
-.stops .done{color:var(--text)}
-.cta{width:100%;height:52px;border-radius:18px;background:var(--pink);font:700 16px var(--disp);color:#fff;margin-top:16px;position:relative;z-index:1;transition:transform .15s,background .2s}
-.cta:active{transform:scale(.98)}
-.cta.ghost{background:rgba(255,255,255,.08);color:var(--t2)}
-.cta.ok{background:#1f3a2c;color:#8EF0B8}
+/* rows */
+.list{padding:0 20px}
+.cls{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);width:100%;text-align:left;color:var(--text)}
+.cls:last-child{border-bottom:0}
+.cls .t{width:58px;flex:none;font-size:28px;line-height:28px;font-weight:800}
+.cls .m{flex:1}
+.cls .nm{font-size:22px;line-height:23px;font-weight:800}
+.cls .meta{font-size:13px;color:var(--t2);margin-top:2px}
+.cls .r{text-align:right;min-width:72px;flex:none}
+.cls .st{font-size:18px;line-height:20px;font-weight:800}
+.cls.past{opacity:.4}
+.cls.cx .nm{text-decoration:line-through;text-decoration-thickness:2px;color:var(--t2)}
+.seats{display:flex;gap:2px;justify-content:flex-end;margin-top:4px}
+.seats i{width:5px;height:20px;border-radius:1.5px;background:var(--dim)}
+.seats i.f{background:var(--text)}
+.dayh{margin:18px 20px 0;display:flex;align-items:center;gap:10px;font-size:18px;line-height:22px;font-weight:800}
+.dayh::after{content:"";flex:1;height:2px;background:var(--pink)}
+.none{margin:12px 20px 0;padding:26px 18px;border:1.5px dashed var(--line);border-radius:12px;text-align:center;color:var(--t2);font-size:15px}
+.none b{display:block;color:var(--text);font-family:"Big Shoulders Display",sans-serif;font-size:24px;font-weight:900;text-transform:uppercase;margin-bottom:2px}
 
-/* pills */
-.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:13px;font-size:13px;font-weight:700;white-space:nowrap}
-.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-.p-booked{background:var(--soft);color:var(--hot)}
-.p-wait{background:rgba(182,156,255,.16);color:var(--lilac)}
-.p-almost{background:rgba(255,209,102,.15);color:var(--citrus)}
-.p-full{background:rgba(255,255,255,.08);color:var(--t2)}
-.p-cancel{background:rgba(255,99,99,.12);color:#FF8A8A}
-.p-done{background:rgba(142,240,184,.12);color:#8EF0B8}
-.p-in{background:rgba(142,240,184,.12);color:#8EF0B8}
-
-/* list rows */
-.row{display:flex;gap:14px;align-items:center;padding:14px;border-radius:24px;background:var(--card);border:1px solid var(--line);margin-bottom:10px;width:100%;text-align:left;transition:transform .15s,border-color .2s}
-.row:active{transform:scale(.985)}
-.row:hover{border-color:rgba(228,31,144,.4)}
-.time{flex:none;width:58px;text-align:center}
-.time b{display:block;font:800 20px/1 var(--disp);font-variant-numeric:tabular-nums}
-.time span{font-size:13px;color:var(--t3)}
-.bar{flex:none;width:4px;align-self:stretch;border-radius:4px}
-.info{flex:1}
-.info b{display:block;font:700 16px/1.25 var(--disp)}
-.info span{font-size:13px;color:var(--t2)}
-.side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.seats{display:flex;gap:3px}
-.seats i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.14)}
-.seats i.t{background:var(--pink)}
-
-/* day strip */
-.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px 16px;padding:2px 18px 4px;scrollbar-width:none}
+/* classes */
+.days{display:flex;gap:6px;padding:14px 20px 2px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding:0 20px}
 .days::-webkit-scrollbar{display:none}
-.day{flex:none;scroll-snap-align:start;width:54px;height:72px;border-radius:20px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.day span{font-size:13px;color:var(--t2)}
-.day b{font:800 20px/1 var(--disp)}
-.day.on{background:var(--pink);border-color:var(--pink)}
-.day.on span{color:#fff}
-.day.off{opacity:.45}
-.day .dot{width:5px;height:5px;border-radius:50%;background:var(--hot)}
-.day.on .dot{background:#fff}
-.filters{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 14px;padding:0 18px;scrollbar-width:none}
-.chip{flex:none;height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--t2)}
-.chip.on{border-color:var(--pink);color:var(--text);background:var(--soft)}
-.empty{text-align:center;padding:40px 20px;color:var(--t2);border:1.5px dashed var(--line);border-radius:24px}
-.empty b{display:block;font:700 18px var(--disp);color:var(--text);margin-bottom:4px}
+.day{width:44px;height:60px;flex:none;border-radius:12px;border:1px solid rgba(244,239,234,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;scroll-snap-align:start;position:relative}
+.day span{font-size:12px;font-weight:600}
+.day b{font-family:"Big Shoulders Display",sans-serif;font-size:22px;line-height:24px;font-weight:800}
+.day.on{background:var(--pink);border-color:var(--pink);color:var(--ink)}
+.day.off{opacity:.4}
+.day i{position:absolute;bottom:5px;width:5px;height:5px;border-radius:50%;background:var(--hot)}
+.day.on i{background:var(--ink)}
+.segc{margin:14px 20px 0;height:36px;padding:2px;border-radius:10px;background:var(--seg);display:flex}
+.segc button{flex:1;border-radius:8px;color:var(--t2);font-size:14px;font-weight:600}
+.segc button[aria-selected=true]{background:var(--dim);color:var(--text)}
 
-/* segmented */
-.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:16px;padding:4px;margin-bottom:16px}
-.seg button{height:38px;border-radius:12px;font-weight:700;font-size:14px;color:var(--t2)}
-.seg button.on{background:var(--card2);color:var(--text);box-shadow:inset 0 0 0 1px rgba(228,31,144,.5)}
-
-/* passport */
-.pass{border-radius:28px;padding:20px;background:linear-gradient(150deg,#E41F90,#9c1263 70%,#5f0d3f);position:relative;overflow:hidden}
-.pass::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 2px,transparent 2px 14px)}
-.pass>*{position:relative}
-.pass .who{display:flex;justify-content:space-between;align-items:center}
-.pass .who b{font:800 22px/1.1 var(--disp)}
-.pass .who span{font-size:13px;opacity:.85}
-.stamp{width:62px;height:62px;border-radius:50%;border:2px dashed rgba(255,255,255,.7);display:grid;place-items:center;transform:rotate(-12deg);font:800 13px/1.05 var(--disp);text-align:center}
-.big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-.big div{background:rgba(0,0,0,.22);border-radius:18px;padding:12px 14px}
-.big b{display:block;font:800 34px/1 var(--disp);letter-spacing:-.02em}
-.big span{font-size:13px;opacity:.9}
-.months{display:flex;align-items:flex-end;gap:8px;height:120px;padding:14px 14px 0;background:var(--card);border-radius:24px;border:1px solid var(--line)}
-.months div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:13px;color:var(--t3);padding-bottom:10px}
-.months i{width:100%;max-width:26px;border-radius:8px 8px 4px 4px;background:rgba(228,31,144,.35)}
+/* profile */
+.poster{margin:16px 20px 0;background:var(--pink);color:var(--ink);padding:18px 18px 16px;position:relative;overflow:hidden}
+.poster .who{font-size:15px;font-weight:600}
+.poster .nm{font-size:56px;line-height:.85;font-weight:900;margin-top:6px}
+.poster .stats{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;margin-top:16px;border-top:1.5px solid rgba(14,13,15,.35);padding-top:12px}
+.poster .stats b{display:block;font-family:"Big Shoulders Display",sans-serif;font-size:44px;line-height:40px;font-weight:900}
+.poster .stats span{font-size:13px;font-weight:600}
+.months{display:flex;align-items:flex-end;gap:10px;height:130px;padding:0 20px}
+.months div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:100%;font-size:12px;color:var(--t2);font-weight:600}
+.months div b{font-family:"Big Shoulders Display",sans-serif;font-size:18px;color:var(--text);font-weight:800}
+.months i{width:100%;max-width:34px;border-radius:3px;background:var(--dim)}
 .months div:last-child i{background:var(--pink)}
-.months div:last-child{color:var(--text)}
-.mix{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:6px 0 10px}
-.mixl{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--t2)}
-.mixl span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--c)}
+.strikes{display:flex;gap:8px;margin-top:10px}
+.strikes i{flex:1;height:10px;border-radius:3px;background:var(--dim)}
+.strikes i.on{background:var(--pink)}
+.table{margin:0 20px;border-radius:12px;background:var(--card)}
+.table>*{display:flex;justify-content:space-between;gap:16px;padding:12px 16px;border-bottom:1px solid rgba(244,239,234,.12);font-size:16px;color:var(--text);text-decoration:none}
+.table>*:last-child{border-bottom:0}
+.table span{color:var(--t2)}
+.table .v{text-align:right;font-weight:600}
+.table .v small{display:block;font-size:13px;color:var(--t2);font-weight:400;margin-top:2px}
+.fine{margin:18px 20px 0;color:var(--bar);font-size:13px;text-align:center}
 
-/* lock screen */
-.lock{border-radius:30px;padding:26px 18px 20px;background:linear-gradient(180deg,#2b1638,#120c18 60%,#2c0f22);border:1px solid var(--line);text-align:center;position:relative;overflow:hidden}
-.lock .d{font-size:14px;color:var(--t2);font-weight:600}
-.lock .clock{font:700 68px/1 var(--disp);letter-spacing:-.03em;margin:4px 0 18px}
-.widget{display:flex;gap:12px;align-items:center;text-align:left;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border-radius:22px;padding:12px 14px}
-.widget .ring{flex:none;width:48px;height:48px}
-.widget b{display:block;font:700 15px/1.2 var(--disp)}
-.widget span{font-size:13px;color:var(--t2)}
-.widget .cd{margin-left:auto;font:800 22px/1 var(--disp);color:var(--hot);font-variant-numeric:tabular-nums}
-.wsmall{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.wsmall div{background:rgba(255,255,255,.1);border-radius:18px;padding:10px 12px;text-align:left}
-.wsmall b{display:block;font:800 22px/1 var(--disp)}
-.wsmall span{font-size:13px;color:var(--t2)}
-.settings{background:var(--card);border-radius:24px;border:1px solid var(--line);overflow:hidden}
-.settings a,.settings div{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:600;font-size:15px}
-.settings>*:last-child{border-bottom:0}
-.settings span{color:var(--t3);font-weight:500;font-size:14px}
-
-/* tab bar */
-.tabs{position:absolute;left:0;right:0;bottom:0;height:88px;padding:8px 14px 22px;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(12,10,16,.82);backdrop-filter:blur(18px);border-top:1px solid var(--line);z-index:5}
-.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:600;color:var(--t3);position:relative}
+/* tabs */
+.tabs{position:absolute;left:0;right:0;bottom:0;height:84px;padding:8px 0 calc(8px + env(safe-area-inset-bottom));background:#0E0D0F;border-top:1px solid rgba(244,239,234,.12);display:flex;justify-content:space-around;z-index:5}
+@media(max-width:480px){.tabs{height:auto;min-height:70px}}
+.tabs button{width:72px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--t2);font-size:11px;font-weight:600;position:relative}
 .tabs button.on{color:var(--hot)}
-.tabs svg{width:24px;height:24px}
-.badge{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:var(--pink);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 5px}
+.badge{position:absolute;top:-2px;left:calc(50% + 7px);min-width:18px;height:18px;border-radius:9px;background:var(--pink);color:var(--ink);font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 5px}
 
-/* sheet */
-.scrim{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .3s;z-index:8}
-.scrim.on{opacity:1;pointer-events:auto}
-.sheet{position:absolute;left:0;right:0;bottom:0;z-index:9;background:#1A1422;border-radius:32px 32px 0 0;border-top:1.5px solid rgba(228,31,144,.6);padding:10px 20px 30px;transform:translateY(105%);transition:transform .42s var(--ease);max-height:88%;overflow-y:auto}
-.sheet.on{transform:none}
-.grab{width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.25);margin:0 auto 14px}
-.sh-type{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t2);font-weight:600}
-.sh-type i{width:10px;height:10px;border-radius:50%}
-.sh-title{font:800 28px/1.05 var(--disp);margin:6px 0 8px;letter-spacing:-.01em}
-.sh-desc{color:var(--t2);font-size:15px;margin:0 0 16px}
-.sh-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
-.sh-grid div{background:rgba(255,255,255,.05);border-radius:16px;padding:10px 12px}
-.sh-grid b{display:block;font:700 16px var(--disp)}
-.sh-grid span{font-size:13px;color:var(--t2)}
-.spots{display:flex;align-items:center;gap:10px;margin-bottom:6px;font-size:14px;color:var(--t2)}
-.spots .seats i{width:12px;height:12px}
-.note{font-size:13px;color:var(--t3);margin:12px 0 0;text-align:center}
-.done-wrap{text-align:center;padding:10px 0 4px}
-.tick{width:96px;height:96px;margin:8px auto 12px}
-.tick circle{fill:none;stroke:var(--pink);stroke-width:5;stroke-dasharray:290;stroke-dashoffset:290;animation:draw .6s var(--ease) forwards}
-.tick path{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:80;stroke-dashoffset:80;animation:draw .45s .45s var(--ease) forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.ticket{margin-top:16px;border-radius:22px;background:var(--card2);padding:14px 16px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px dashed rgba(228,31,144,.5)}
-.ticket b{font:700 16px var(--disp);display:block}
-.ticket span{font-size:13px;color:var(--t2)}
-canvas.conf{position:absolute;inset:0;pointer-events:none;z-index:10;width:100%;height:100%}
-.toast{position:absolute;left:50%;top:58px;transform:translate(-50%,-140%);background:#251a30;border:1px solid rgba(228,31,144,.5);border-radius:18px;padding:10px 16px;font-size:14px;font-weight:600;z-index:11;transition:transform .4s var(--ease),opacity .3s;white-space:nowrap;opacity:0}
+/* full-screen layers */
+.layer{position:absolute;inset:0;z-index:10;background:var(--bg);transform:translateY(100%);transition:transform .45s var(--ease);display:flex;flex-direction:column;visibility:hidden}
+.layer.on{transform:none;visibility:visible}
+.layer .scroll{flex:1;overflow-y:auto;scrollbar-width:none;padding-bottom:24px}
+.layer .scroll::-webkit-scrollbar{display:none}
+.grab{width:36px;height:5px;border-radius:3px;background:var(--dim);margin:max(58px,calc(env(safe-area-inset-top) + 8px)) auto 0}
+@media(max-width:480px){.grab{margin-top:max(10px,calc(env(safe-area-inset-top) + 8px))}}
+.close{display:flex;justify-content:flex-end;padding:0 20px;margin-top:4px}
+.close button{height:44px;color:var(--hot);font-size:17px;font-weight:600}
+.k-title{margin:0 20px;font-size:58px;line-height:.86;font-weight:900;letter-spacing:-.5px}
+.k-when{margin:10px 20px 0;font-size:24px;line-height:26px;font-weight:800;color:var(--hot)}
+.k-pill{display:inline-block;margin:12px 20px 0;padding:5px 12px;border-radius:14px;font-size:14px;font-weight:700;background:var(--hot);color:var(--ink)}
+.k-pill.w{background:var(--dim);color:var(--text)}
+.k-desc{display:flex;gap:12px;align-items:flex-end;margin:14px 20px 0}
+.k-desc p{margin:0;flex:1;font-size:15px;line-height:21px;color:#D4CDD6}
+details{margin:10px 20px 0;font-size:15px;color:var(--t2)}
+details summary{cursor:pointer;color:var(--hot);font-weight:600;list-style:none;height:32px;display:flex;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details p{margin:4px 0 0;line-height:21px}
+.k-spots{margin:14px 20px 0;display:flex;align-items:flex-end;justify-content:space-between}
+.k-spots .sb{display:flex;gap:4px}
+.k-spots .sb i{width:12px;height:48px;border-radius:3px;background:var(--dim)}
+.k-spots .sb i.f{background:var(--text)}
+.k-spots .num{text-align:right}
+.k-spots .num b{display:block;font-size:40px;line-height:38px;font-weight:900}
+.k-spots .num span{font-size:13px;color:var(--t2)}
+.layer .table{margin-top:16px}
+.warn{margin:14px 20px 0;display:flex;gap:12px;padding:14px 16px;border-radius:12px;border:1.5px solid var(--pink);background:rgba(228,31,144,.1);font-size:14px;line-height:20px}
+.warn strong{display:block;font-size:15px;margin-bottom:2px}
+.warn.calm{border-color:var(--dim);background:var(--card)}
+.actbar{padding:12px 20px calc(20px + env(safe-area-inset-bottom));border-top:1px solid rgba(244,239,234,.12);background:var(--bg);display:flex;flex-direction:column;gap:10px}
+.btn{height:54px;border-radius:27px;background:var(--pink);color:var(--ink);font-size:17px;font-weight:700;width:100%;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn.line{background:transparent;border:1.5px solid rgba(244,239,234,.35);color:var(--text)}
+.btn.danger{background:transparent;border:1.5px solid var(--pink);color:var(--hot)}
+.btn[disabled]{background:var(--dim);color:var(--t2);cursor:default}
+.note{font-size:13px;color:var(--t2);text-align:center;margin:0}
+
+/* you're in */
+.win .head{background:var(--pink);color:var(--ink);padding:max(96px,calc(env(safe-area-inset-top) + 50px)) 20px 24px;overflow:hidden}
+.win h1{margin:0;font-size:128px;line-height:.8;font-weight:900;letter-spacing:-1px}
+.win.on h1{animation:slam .5s cubic-bezier(.2,1.4,.4,1) both .15s}
+@keyframes slam{from{transform:scale(1.5) translateY(-20px);opacity:0}to{transform:none;opacity:1}}
+.win .cn{margin-top:16px;font-size:26px;line-height:28px;font-weight:800}
+.win .cw{margin-top:4px;font-size:16px;line-height:21px;font-weight:500}
+.win .body{padding:22px 20px 0}
+.win .body p{margin:0;font-size:17px;line-height:24px}
+.win .used{margin-top:22px;display:flex;align-items:baseline;justify-content:space-between}
+.win .used span:first-child{font-size:15px;font-weight:600;color:var(--t2)}
+.win .used b{font-family:"Big Shoulders Display",sans-serif;font-size:30px;font-weight:900}
+.small{font-size:13px;color:var(--t2);margin-top:6px}
+
+.toast{position:absolute;left:50%;top:max(58px,calc(env(safe-area-inset-top) + 10px));transform:translate(-50%,-160%);background:var(--text);color:var(--ink);border-radius:22px;padding:11px 18px;font-size:14px;font-weight:700;z-index:30;transition:transform .4s var(--ease),opacity .3s;opacity:0;max-width:calc(100% - 40px);text-align:center}
 .toast.on{transform:translate(-50%,0);opacity:1}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.tick circle,.tick path{stroke-dashoffset:0}}
+
+/* figures */
+@keyframes jab{0%,40%{transform:scaleX(.38)}50%,58%{transform:scaleX(1)}70%,100%{transform:scaleX(.38)}}
+@keyframes glove{0%,40%{transform:translateX(0)}50%,58%{transform:translateX(24px)}70%,100%{transform:translateX(0)}}
+.jarm{transform-box:view-box;transform-origin:50px 50px;animation:jab 1.8s cubic-bezier(.3,0,.2,1) infinite}
+.jglove{transform-box:view-box;animation:glove 1.8s cubic-bezier(.3,0,.2,1) infinite}
+.lift-still{display:none}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .lift-anim{display:none}.lift-still{display:inline}
+}
 </style>
 </head>
 <body>
 <main class="stage">
   <section class="intro">
-    <img class="logo" src="img/logo.png" alt="Empower Her">
-    <h1>Your next class, at a glance.</h1>
-    <p>A booking app for Empower Her Club: see what's next, book a spot in two taps and track your progress.</p>
-    <small>Clickable prototype. Times, spots and stats are sample data.</small>
+    <img src="img/logo.png" alt="Empower Her Club">
+    <h1>Book it.<br><span>Lift it.</span></h1>
+    <p>The Empower Her Club booking app: see your next class, book with credits in two taps, join the waitlist when it's full.</p>
+    <small>Clickable prototype. Class times are Fatima's usual week; spaces, credits and stats are sample data.</small>
   </section>
 
   <div class="phone">
     <div class="screen" id="screen">
-      <div class="sbar"><span id="sbTime">9:41</span><div class="notch"></div><div class="sicons"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#fff"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#fff"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="#fff"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#fff"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#fff"/><rect x="24" y="4" width="2" height="4" rx="1" fill="#fff" opacity=".5"/></svg></div></div>
+      <div class="sbar" aria-hidden="true"><span id="sbTime">9:41</span><svg width="44" height="12" viewBox="0 0 44 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#F4EFEA"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#F4EFEA"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="#F4EFEA"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#F4EFEA"/><rect x="20.5" y=".5" width="20" height="11" rx="3.5" fill="none" stroke="#F4EFEA" opacity=".5"/><rect x="22" y="2" width="14" height="8" rx="2" fill="#F4EFEA"/></svg></div>
 
       <div class="views" id="views">
         <!-- HOME -->
-        <section class="view on" id="v-home">
+        <section class="view" id="v-home" aria-label="Home">
           <div class="top">
-            <img class="hmark" src="img/mark.png" alt="Empower Her"><div style="flex:1"><div class="hello" id="greet">Good evening</div><h2 style="margin:2px 0 0">Hi, Aisha</h2></div>
-            <div class="avatar">A</div>
+            <img src="img/logo.png" alt="Empower Her Club">
+            <h1 id="greet">Evening, Amira</h1>
+            <button class="round" id="bell" aria-label="Messages"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4EFEA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i class="dot" id="bellDot"></i></button>
           </div>
+          <h2 class="sub">Your next class</h2>
           <div class="hero" id="hero"></div>
-          <h3>Upcoming</h3>
-          <div id="upList"></div>
-          <h3>This week</h3>
-          <div class="facts" style="margin-top:0">
-            <div><b id="wkDone">2</b><span>classes done</span></div>
-            <div><b>6 wks</b><span>streak</span></div>
-            <div><b>3 / 7</b><span>today's spots</span></div>
+          <div class="credits">
+            <div class="row1"><div><span class="d n" id="crN">6</span> <span style="font-size:17px;font-weight:600">credits loaded</span></div><span class="exp" id="crExp"></span></div>
+            <div class="barbell" id="crBar" aria-hidden="true"></div>
           </div>
+          <h2 class="sub" style="margin-bottom:2px">Coming up</h2>
+          <div class="list" id="upList"></div>
         </section>
 
         <!-- CLASSES -->
-        <section class="view" id="v-classes">
-          <h2>Classes</h2>
+        <section class="view" id="v-classes" aria-label="Classes">
+          <h1 class="title">Classes</h1>
           <div class="days" id="days"></div>
-          <div class="filters" id="filters"></div>
+          <div class="segc" role="tablist" aria-label="Class type" id="filters"></div>
           <div id="classList"></div>
         </section>
 
         <!-- BOOKINGS -->
-        <section class="view" id="v-bookings">
-          <h2>My bookings</h2>
-          <div class="seg"><button id="segUp" class="on">Upcoming</button><button id="segPast">Past &amp; cancelled</button></div>
-          <div id="bookList"></div>
+        <section class="view" id="v-bookings" aria-label="Bookings">
+          <h1 class="title">Bookings</h1>
+          <div class="segc" role="tablist" aria-label="Which bookings" id="bseg"></div>
+          <div class="list" id="bookList" style="margin-top:6px"></div>
         </section>
 
         <!-- PROFILE -->
-        <section class="view" id="v-profile">
-          <h2>Your passport</h2>
-          <div class="pass">
-            <div class="who"><div><b>Aisha K.</b><br><span>Member since March 2025</span></div><div class="stamp"><img src="img/mark.png" alt="" style="width:30px;filter:brightness(0) invert(1)"></div></div>
-            <div class="big">
+        <section class="view" id="v-profile" aria-label="Profile">
+          <h1 class="title">Profile</h1>
+          <div class="poster">
+            <div class="who">Member since March 2025</div>
+            <div class="d nm">Amira K.</div>
+            <div class="stats">
               <div><b>42</b><span>classes attended</span></div>
               <div><b>6</b><span>week streak</span></div>
-              <div><b>38.5</b><span>hours trained</span></div>
-              <div><b>Fatima</b><span>favourite coach</span></div>
+              <div><b>26</b><span>strength classes</span></div>
+              <div><b>12</b><span>boxing classes</span></div>
             </div>
           </div>
-          <h3>Classes per month</h3>
+          <h2 class="sub">Classes per month</h2>
           <div class="months" id="months"></div>
-          <h3>Your mix</h3>
-          <div class="mix" id="mix"></div>
-          <div class="mixl" id="mixl"></div>
-          <h3>Lock-screen widget</h3>
-          <div class="lock">
-            <div class="d" id="lockDate">Friday 11 December</div>
-            <div class="clock" id="lockClock">9:41</div>
-            <div class="widget">
-              <svg class="ring" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="5"/><circle id="ringArc" cx="24" cy="24" r="20" fill="none" stroke="#FF56B4" stroke-width="5" stroke-linecap="round" stroke-dasharray="125.6" stroke-dashoffset="40" transform="rotate(-90 24 24)"/><image href="img/mark.png" x="15" y="12" width="18" height="24"/></svg>
-              <div><b id="wName">Strength &amp; Conditioning</b><span id="wSub">19:30 · Woodford studio</span></div>
-              <div class="cd" id="wCd">2h 40m</div>
-            </div>
-            <div class="wsmall">
-              <div><b>6 weeks</b><span>current streak</span></div>
-              <div><b id="wSpots">4 left</b><span>in Saturday's boxing</span></div>
-            </div>
+          <h2 class="sub">No-shows</h2>
+          <div class="pad">
+            <div style="display:flex;justify-content:space-between;align-items:baseline"><span><span class="d" style="font-size:30px;font-weight:900">0</span> <span style="font-weight:600">of 3 strikes</span></span><span style="font-size:13px;color:var(--t2)">3 strikes pauses booking</span></div>
+            <div class="strikes" aria-hidden="true"><i></i><i></i><i></i></div>
           </div>
-          <h3>Account</h3>
-          <div class="settings">
-            <div>Membership <span>8 classes / month</span></div>
-            <div>Studio <span>Woodford IG8 0AX</span></div>
-            <div>Reminders <span>1 hour before</span></div>
-            <a href="https://bookwhen.com/empowerherclub">Book on the current site <span>bookwhen.com ›</span></a>
+          <h2 class="sub">Account</h2>
+          <div class="table">
+            <div><span>Credits</span><div class="v" id="pCred">6 loaded</div></div>
+            <div><span>Studio</span><div class="v">Woodford<small>Broadmead Road, IG8 0AX</small></div></div>
+            <div><span>Reminders</span><div class="v">1 hour before</div></div>
+            <a href="https://bookwhen.com/empowerherclub"><span>Book on the current site</span><div class="v" style="color:var(--hot)">Bookwhen ›</div></a>
           </div>
-          <p class="note">Women only · Judgment free · Small groups of 7</p>
+          <p class="fine">Ladies only · Suitable for all levels · Small groups</p>
+          <p class="fine" style="margin-top:6px"><a href="classic.html" style="color:var(--bar)">See the first version of this prototype</a></p>
         </section>
       </div>
 
-      <nav class="tabs" id="tabs">
-        <button data-v="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
-        <button data-v="classes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Classes</button>
-        <button data-v="bookings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M10 9l4 0M10 15h4"/></svg>Bookings<span class="badge" id="badge">3</span></button>
-        <button data-v="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</button>
+      <nav class="tabs" id="tabs" aria-label="Main">
+        <button data-v="home"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+        <button data-v="classes"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>Classes</button>
+        <button data-v="bookings"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 0 0 4v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4a2 2 0 0 0 0-4V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M14 4v14"/></svg>Bookings<span class="badge" id="badge">0</span></button>
+        <button data-v="profile"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</button>
       </nav>
 
-      <div class="scrim" id="scrim"></div>
-      <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
-      <canvas class="conf" id="conf"></canvas>
-      <div class="toast" id="toast"></div>
+      <div class="layer" id="sheet" role="dialog" aria-modal="true" aria-label="Class details"></div>
+      <div class="layer win" id="win" role="dialog" aria-modal="true" aria-label="Booking confirmed"></div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </div>
   </div>
 
   <ul class="legend">
-    <li><b>Home</b> shows your next class with a live countdown and the steps from booked to check-in to class.</li>
-    <li><b>Classes</b>: swipe the dates, tap a class, confirm in the sheet.</li>
-    <li><b>My bookings</b> holds booked, waitlisted and cancelled classes.</li>
-    <li><b>Profile</b> has your passport stats and the lock-screen widget.</li>
+    <li><b>Home</b>: your next class with a live countdown, check-in and your credits as plates on a bar.</li>
+    <li><b>Classes</b>: pick a day, tap a class, book for 1 credit. Full classes take a waitlist.</li>
+    <li><b>Bookings</b>: cancel in time to get the credit back; late cancels use it.</li>
+    <li><b>Profile</b>: your stats, strikes and account.</li>
   </ul>
 </main>
 
 <script>
 {
 const TYPES={
-  sc:{name:"Strength & Conditioning",short:"Strength",c:"#E41F90",mins:60,desc:"Classes are fast-paced, full-body workouts designed to improve strength, endurance, and fitness. We combine short bursts of intense exercises to build muscle and boost metabolism. Using dumbbells, kettlebells, and resistance equipment we enhance strength training while keeping the heart rate high. Ladies only. Suitable for all levels."},
-  bx:{name:"Boxing & Endurance",short:"Boxing",c:"#FFD166",mins:60,desc:"A high-energy workout that combines boxing techniques with strength and cardio training. We incorporate pad work along with weighted movements using dumbbells and kettlebells to build power and endurance. This class improves coordination, boosts fitness levels and relieves stress in a fun, empowering way. Ladies only. Suitable for all levels."},
-  pt:{name:"1:1 Session",short:"1:1",c:"#FF56B4",mins:60,desc:"A private session with Fatima built around your goals."}
+  sc:{name:"Strength & Conditioning",short:"Strength",
+    blurb:"Fast-paced, full-body workouts to improve strength, endurance and fitness, using dumbbells, kettlebells and resistance equipment. Suitable for all levels.",
+    desc:"Classes are fast-paced, full-body workouts designed to improve strength, endurance, and fitness. We combine short bursts of intense exercises to build muscle and boost metabolism. Using dumbbells, kettlebells, and resistance equipment we enhance strength training while keeping the heart rate high. Ladies only. Suitable for all levels."},
+  bx:{name:"Boxing & Endurance",short:"Boxing",
+    blurb:"Boxing technique and pad work with strength and cardio, using dumbbells and kettlebells to build power and endurance. Suitable for all levels.",
+    desc:"A high-energy workout that combines boxing techniques with strength and cardio training. We incorporate pad work along with weighted movements using dumbbells and kettlebells to build power and endurance. This class improves coordination, boosts fitness levels and relieves stress in a fun, empowering way. Ladies only. Suitable for all levels."}
 };
-// Fatima's usual week, taken from her Bookwhen timetable (Dec 2026). 0=Sun
-const WEEK={
-  1:[["09:00","sc"],["12:00","sc"]],
-  2:[["09:00","sc"],["19:30","sc"]],
-  3:[["09:00","sc"]],
-  4:[["09:00","sc"],["12:00","bx"],["19:30","sc"]],
-  5:[["09:00","sc"]],
-  6:[["09:00","bx"]],
-  0:[]
-};
-const CAP=7;
+// Fatima's usual week, from her Bookwhen timetable (Dec 2026). 0 = Sunday
+const WEEK={1:[["09:00","sc"],["12:00","sc"]],2:[["09:00","sc"],["19:30","sc"]],3:[["09:00","sc"]],4:[["09:00","sc"],["12:00","bx"],["19:30","sc"]],5:[["09:00","sc"]],6:[["09:00","bx"]],0:[]};
+const CAP=7,MINS=60,CUTOFF=24*3600000,CHECKIN=3600000;
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,"0");
-const DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-const DL=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-const MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
-const startOfDay=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x};
-const today=startOfDay(new Date());
-const dayKey=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],DL=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const sod=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x};
+const today=sod(new Date());
+const dk=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const hm=d=>pad(d.getHours())+":"+pad(d.getMinutes());
+const dshort=d=>DN[d.getDay()]+" "+d.getDate()+" "+MN[d.getMonth()];
+const dlong=d=>DL[d.getDay()]+" "+d.getDate()+" "+MN[d.getMonth()];
+function rel(d){const n=Math.round((sod(d)-today)/864e5);return n===0?"Today":n===1?"Tomorrow":n===-1?"Yesterday":dshort(d)}
+const rnd=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
 
-// seeded spots
-const rnd=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
-
-// build 14 days of sessions
+// ---- sessions: two weeks back, two weeks ahead
 const sessions=[];
 for(let i=-14;i<14;i++){
   const d=new Date(today);d.setDate(d.getDate()+i);
   for(const [t,k] of WEEK[d.getDay()]){
-    const [h,m]=t.split(":").map(Number);const at=new Date(d);at.setHours(h,m,0,0);
-    const id=dayKey(d)+"-"+t;
-    sessions.push({id,type:k,at,taken:Math.min(CAP,2+rnd(id)%6)});
+    const [h,m]=t.split(":").map(Number),at=new Date(d);at.setHours(h,m,0,0);
+    const id=dk(d)+"-"+t;sessions.push({id,type:k,at,taken:Math.min(CAP,1+rnd(id)%7)});
   }
 }
-// a live "next class" for the demo: 2h40m from now
+// demo: a class 2h40m from now, so the countdown and check-in can be tried
 const now0=new Date();
 const nextAt=new Date(now0.getTime()+160*60000);nextAt.setMinutes(Math.ceil(nextAt.getMinutes()/5)*5,0,0);
-const inHours=nextAt.getHours()>=6&&nextAt.getHours()<21&&nextAt.getDay()!==0;
-const live={id:"live",type:"sc",at:nextAt,taken:5};
-if(inHours)sessions.push(live);
+const inHours=nextAt.getHours()>=7&&nextAt.getHours()<21&&nextAt.getDay()!==0;
+if(inHours)sessions.push({id:"live",type:"sc",at:nextAt,taken:4});
 sessions.sort((a,b)=>a.at-b.at);
 const byId=id=>sessions.find(s=>s.id===id);
-const upcoming=()=>sessions.filter(s=>s.at>new Date());
+const future=()=>sessions.filter(s=>s.at>new Date());
 
-// bookings: status booked | wait | cancelled | done
+// ---- bookings: booked | wait | cancelled | late | done
 const bookings=new Map();
-if(inHours)bookings.set("live",{status:"booked",checked:false});
-else{const f=sessions.find(x=>x.at>now0&&x.type==="sc");if(f){f.id="live";bookings.set("live",{status:"booked",checked:false})}}
 {
-  const fut=upcoming().filter(s=>s.id!=="live");
-  const pick=(f)=>fut.find(f);
-  const a=pick(s=>s.type==="bx"&&s.at-nextAt>86400000*0.5);if(a)bookings.set(a.id,{status:"booked"});
-  const b=pick(s=>s.type==="sc"&&s.at-nextAt>86400000*2);if(b){b.taken=CAP;bookings.set(b.id,{status:"wait",pos:2})}
-  const c=pick(s=>s.type==="sc"&&s!==b&&s.at-nextAt>86400000*3);if(c)bookings.set(c.id,{status:"cancelled"});
-  sessions.filter(s=>s.at<now0).slice(-40).filter((s,i)=>i%5===1).forEach(s=>bookings.set(s.id,{status:"done"}));
+  let first=inHours?byId("live"):future().find(s=>s.type==="sc");
+  if(first){if(first.taken>=CAP)first.taken=CAP-1;bookings.set(first.id,{status:"booked"});first.taken++}
+  const fut=future().filter(s=>s!==first);
+  const a=fut.find(s=>s.type==="bx"&&s.at-now0>864e5*.5);if(a){if(a.taken>=CAP)a.taken=CAP-1;a.taken++;bookings.set(a.id,{status:"booked"})}
+  const b=fut.find(s=>s.type==="sc"&&s.at-now0>864e5*2&&s!==a);if(b){b.taken=CAP;bookings.set(b.id,{status:"wait",pos:2})}
+  const c=fut.find(s=>s.type==="sc"&&s!==b&&s!==a&&s.at-now0>864e5*3);if(c)bookings.set(c.id,{status:"cancelled"});
+  sessions.filter(s=>s.at<now0).slice(-30).filter((s,i)=>i%4===1).forEach(s=>bookings.set(s.id,{status:"done"}));
 }
+// ---- credits: each has an expiry date; spend the soonest first
+const addDays=n=>{const d=new Date(today);d.setDate(d.getDate()+n);return d};
+let credits=[addDays(9),addDays(9),addDays(30),addDays(30),addDays(30),addDays(30)];
+const soonMs=14*864e5;
+const sortCr=()=>credits.sort((a,b)=>a-b);
 
-const st={view:"home",day:dayKey(today),filter:"all",seg:"up"};
-try{const v=localStorage.getItem("eh-view");if(v)st.view=v}catch(e){}
+const st={view:"home",day:dk(today),filter:"all",bseg:"up",late:false,lastUsed:null};
+try{const v=sessionStorage.getItem("eh2-view");if(v)st.view=v}catch(e){}
 
-function spotsPill(s){
+// ---- pieces
+const seats=(s,cls)=>'<div class="'+(cls||"seats")+'" aria-hidden="true">'+Array.from({length:CAP},(_,i)=>'<i class="'+(i<CAP-s.taken?"f":"")+'"></i>').join("")+'</div>';
+function rightSide(s,b){
   const left=CAP-s.taken;
-  if(left<=0)return '<span class="pill p-full">Full</span>';
-  if(left<=2)return '<span class="pill p-almost">'+left+' left</span>';
-  return '<span class="pill p-booked" style="background:rgba(255,255,255,.06);color:var(--t2)">'+left+' spots</span>';
+  if(b){
+    if(b.status==="booked")return '<div class="d st" style="color:var(--hot)">'+(b.checked?"Checked in":"Booked")+'</div>'+seats(s);
+    if(b.status==="wait")return '<div class="d st" style="color:var(--text)">#'+b.pos+' in line</div>'+seats(s);
+    if(b.status==="cancelled")return '<div class="d st" style="color:var(--t2)">Cancelled</div>';
+    if(b.status==="late")return '<div class="d st" style="color:var(--t2)">Late cancel</div>';
+    if(b.status==="done")return '<div class="d st" style="color:var(--t2)">Attended</div>';
+  }
+  if(left<=0)return '<div class="d st" style="color:var(--t2)">Full</div>'+seats(s);
+  return '<div class="d st">'+left+' left</div>'+seats(s);
 }
-function statusPill(b){
-  if(!b)return"";
-  if(b.status==="booked")return b.checked?'<span class="pill p-in">Checked in</span>':'<span class="pill p-booked">Booked</span>';
-  if(b.status==="wait")return '<span class="pill p-wait">Waitlist #'+b.pos+'</span>';
-  if(b.status==="cancelled")return '<span class="pill p-cancel">Cancelled</span>';
-  if(b.status==="done")return '<span class="pill p-done">Attended</span>';
-  return"";
+function row(s,showDate){
+  const T=TYPES[s.type],b=bookings.get(s.id),past=s.at<new Date();
+  const extra=b&&b.status==="wait"?" · waitlist":"";
+  const cls="cls"+(past&&!(b&&b.status==="done")?" past":"")+(b&&(b.status==="cancelled"||b.status==="late")?" cx":"");
+  return '<button class="'+cls+'" data-s="'+s.id+'"><div class="d t">'+hm(s.at)+'</div><div class="m"><div class="d nm">'+esc(T.name)+'</div><div class="meta">'+(showDate?rel(s.at)+" · ":"")+'Fatima · '+MINS+' min'+extra+'</div></div><div class="r">'+rightSide(s,b)+'</div></button>';
 }
-const seatsHTML=s=>'<div class="seats">'+Array.from({length:CAP},(_,i)=>'<i class="'+(i<s.taken?"t":"")+'"></i>').join("")+'</div>';
-function dateLabel(d){
-  const diff=Math.round((startOfDay(d)-today)/86400000);
-  if(diff===0)return"Today";if(diff===1)return"Tomorrow";if(diff===-1)return"Yesterday";
-  return DN[d.getDay()]+" "+d.getDate()+" "+MN[d.getMonth()].slice(0,3);
+function barbell(list,usedIdx){
+  const now=new Date();
+  const pl=list.map((d,i)=>'<i class="'+(i===usedIdx?"gone":(d-now<soonMs?"p":""))+'"></i>').join("");
+  return '<div class="cap"></div><div class="sl"></div><div class="pl">'+pl+'</div><div class="rod"></div>';
 }
-function rowHTML(s,showDate){
-  const T=TYPES[s.type],b=bookings.get(s.id);
-  return '<button class="row" data-s="'+s.id+'"><div class="time"><b>'+hm(s.at)+'</b><span>'+(showDate?dateLabel(s.at):T.mins+" min")+'</span></div><i class="bar" style="background:'+T.c+'"></i><div class="info"><b>'+T.name+'</b><span>Fatima · Woodford studio</span></div><div class="side">'+(b?statusPill(b):spotsPill(s))+seatsHTML(s)+'</div></button>';
+function boxer(c){
+  return '<svg width="88" height="106" viewBox="0 0 100 120" role="img" aria-label="Woman throwing a jab"><g fill="none" stroke="'+c+'" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M28 114 L42 78 L58 114"/><path d="M42 78 L47 44"/><circle cx="47" cy="28" r="9" fill="'+c+'" stroke="none"/><path d="M39 22 Q29 27 33 40" stroke-width="4"/><path d="M47 48 L58 62 L64 40"/><circle cx="65" cy="34" r="6.5" fill="'+c+'" stroke="none"/><line class="jarm" x1="50" y1="50" x2="92" y2="50"/><circle class="jglove" cx="66" cy="50" r="7" fill="'+c+'" stroke="none"/></g></svg>';
 }
+// deadlift: starts with the bar on the floor, stands to lockout, sweat flies, sets it down
+const PA={leg:"M84 137 L66 136 L80 110 L46 98",torso:"M46 98 L74 68",arm:"M74 68 L73 121",hx:84,hy:58,tail:"M77 51 Q67 45 66 57",px:73,py:121};
+const PB={leg:"M84 137 L66 136 L68 107 L66 71",torso:"M66 71 L64 31",arm:"M64 31 L67 87",hx:63,hy:17,tail:"M55 13 Q46 19 50 31",px:67,py:87};
+const KT="0;0.24;0.54;0.66;0.94;1",KS="0 0 1 1;.45 0 .25 1;0 0 1 1;.5 0 .9 .6;0 0 1 1";
+const an=(a,k)=>'<animate attributeName="'+a+'" dur="3.2s" repeatCount="indefinite" calcMode="spline" keyTimes="'+KT+'" keySplines="'+KS+'" values="'+[PA[k],PA[k],PB[k],PB[k],PA[k],PA[k]].join(";")+'"/>';
+function body(P,anim,c,plate,hole){
+  const g=(a,k)=>anim?an(a,k):"";
+  return '<g fill="none" stroke="'+c+'" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="'+P.leg+'">'+g("d","leg")+'</path><path d="'+P.torso+'">'+g("d","torso")+'</path><circle cx="'+P.hx+'" cy="'+P.hy+'" r="9.5" fill="'+c+'" stroke="none">'+g("cx","hx")+g("cy","hy")+'</circle><path d="'+P.tail+'" stroke-width="4.5">'+g("d","tail")+'</path><path d="'+P.arm+'">'+g("d","arm")+'</path><circle cx="'+P.px+'" cy="'+P.py+'" r="19" fill="'+plate+'" stroke="'+hole+'" stroke-width="3">'+g("cx","px")+g("cy","py")+'</circle><circle cx="'+P.px+'" cy="'+P.py+'" r="4" fill="'+hole+'" stroke="none">'+g("cx","px")+g("cy","py")+'</circle></g>';
+}
+const DROP="M0 -4.5 Q3.4 0.5 0 3.6 Q-3.4 0.5 0 -4.5z";
+function drop(x1,y1,x2,y2,dl,col){return '<path d="'+DROP+'" fill="'+col+'" opacity="0"><animateTransform attributeName="transform" type="translate" dur="3.2s" repeatCount="indefinite" keyTimes="0;'+(0.5+dl)+';'+(0.78+dl)+';1" values="'+x1+' '+y1+';'+x1+' '+y1+';'+x2+' '+y2+';'+x2+' '+y2+'"/><animate attributeName="opacity" dur="3.2s" repeatCount="indefinite" keyTimes="0;'+(0.5+dl)+';'+(0.56+dl)+';'+(0.78+dl)+';1" values="0;0;1;0;0"/></path>'}
+function puff(x1,x2,c){return '<line x1="'+x1+'" y1="138" x2="'+x1+'" y2="138" stroke="'+c+'" stroke-width="2.5" stroke-linecap="round" opacity="0"><animate attributeName="x2" dur="3.2s" repeatCount="indefinite" keyTimes="0;0.06;0.94;1" values="'+x2+';'+x2+';'+x1+';'+x2+'"/><animate attributeName="y2" dur="3.2s" repeatCount="indefinite" keyTimes="0;0.06;0.94;1" values="131;131;138;131"/><animate attributeName="opacity" dur="3.2s" repeatCount="indefinite" keyTimes="0;0.08;0.94;0.95;1" values="0.9;0;0;0.9;0.9"/></line>'}
+function lifter(w,h,o){
+  o=Object.assign({c:"#F4EFEA",plate:"#E41F90",hole:"#0E0D0F",floor:"#3A353D",sweat:"#A9E1FF"},o);
+  return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 140 145" role="img" aria-label="Woman deadlifting a barbell off the floor" style="flex:none"><line x1="18" y1="140" x2="124" y2="140" stroke="'+o.floor+'" stroke-width="3" stroke-linecap="round"/>'+
+  '<g class="lift-anim">'+body(PA,true,o.c,o.plate,o.hole)+puff(50,42,o.c)+puff(96,104,o.c)+drop(71,13,94,6,0,o.sweat)+drop(55,12,34,7,.03,o.sweat)+drop(72,22,98,26,.06,o.sweat)+'</g>'+
+  '<g class="lift-still">'+body(PA,false,o.c,o.plate,o.hole)+'<path d="'+DROP+'" fill="'+o.sweat+'" transform="translate(97 50)"/><path d="'+DROP+'" fill="'+o.sweat+'" transform="translate(92 41)"/></g></svg>';
+}
+const fig=(k,w,h,o)=>k==="bx"?boxer(o&&o.c||"#F4EFEA"):lifter(w,h,o);
 
 // ---- HOME
-function nextBooked(){return upcoming().find(s=>{const b=bookings.get(s.id);return b&&b.status==="booked"})}
+const nextBooked=()=>future().find(s=>{const b=bookings.get(s.id);return b&&b.status==="booked"});
+function splitName(n){const i=n.indexOf(" & ");return i<0?[n,""]:[n.slice(0,i),n.slice(i+1)]}
 function renderHero(){
   const s=nextBooked(),el=$("hero");
-  if(!s){el.innerHTML='<div class="lbl">Next class</div><div class="hname">Nothing booked yet</div><p class="lbl" style="position:relative;z-index:1">Pick a class and your countdown starts here.</p><button class="cta" data-go="classes">Browse classes</button>';return}
-  const T=TYPES[s.type],b=bookings.get(s.id);
-  el.dataset.s=s.id;
-  el.innerHTML='<div class="hrow"><div><div class="lbl">Next class · '+dateLabel(s.at)+'</div><div class="hname">'+T.name+'</div><div class="lbl">with Fatima · Woodford studio</div></div>'+statusPill(b)+'</div>'+
-  '<div class="count" id="cd">--:--:--</div><div class="lbl" style="position:relative;z-index:1" id="cdSub">until class starts</div>'+
-  '<div class="facts"><div><b>'+hm(s.at)+'</b><span>starts</span></div><div><b>'+T.mins+' min</b><span>duration</span></div><div><b>'+(CAP-s.taken)+' / 7</b><span>spots left</span></div></div>'+
-  '<div class="track"><div class="rail"><div class="fill" id="pf"></div><div class="knob" id="pk"></div></div><div class="stops"><span id="s1" class="done">Booked</span><span id="s2">Check-in</span><span id="s3">Class</span></div></div>'+
-  '<button class="cta" id="checkBtn"></button>';
+  if(!s){el.className="hero empty";el.removeAttribute("data-s");el.innerHTML='<div class="d big" style="font-size:76px">Nothing</div><div class="d rest">booked yet</div><div class="with" style="margin-top:10px">Pick a class and your countdown starts here.</div><div class="foot"><span></span><button class="obtn solid" data-go="classes">Browse classes</button></div>';return}
+  const T=TYPES[s.type],[a,b]=splitName(T.name);
+  el.className="hero";el.dataset.s=s.id;
+  el.innerHTML='<div class="fig">'+(s.type==="bx"?boxer("#0E0D0F"):lifter(96,99,{c:"#0E0D0F",plate:"#F4EFEA",hole:"#0E0D0F",floor:"rgba(14,13,15,.35)",sweat:"#F4EFEA"}))+'</div>'+
+    '<div class="d big" style="font-size:'+(a.length>6?66:92)+'px">'+esc(a)+'</div><div class="d rest">'+esc(b)+'</div>'+
+    '<div class="d when">'+rel(s.at)+' · '+hm(s.at)+' · '+MINS+' min</div><div class="with">With Fatima · Woodford studio</div>'+
+    '<div class="cd" id="cdLine">Starts in <b id="cd">--</b></div>'+
+    '<div class="foot"><div id="hStat"></div><button class="obtn" id="checkBtn"></button></div>';
   tick();
 }
+function renderCredits(){
+  sortCr();const n=credits.length,now=new Date(),soon=credits.filter(d=>d-now<soonMs);
+  $("crN").textContent=n;
+  $("crExp").textContent=soon.length?soon.length+" expire "+dshort(soon[0]):n?"":"Top up to book";
+  $("crBar").innerHTML=barbell(credits);
+  $("pCred").textContent=n+" loaded";
+}
 function renderUp(){
-  const list=upcoming().filter(s=>{const b=bookings.get(s.id);return b&&(b.status==="booked"||b.status==="wait")&&s!==nextBooked()}).slice(0,4);
-  $("upList").innerHTML=list.length?list.map(s=>rowHTML(s,true)).join(""):'<div class="empty"><b>Nothing else booked</b>Your week is wide open.</div>';
+  const nb=nextBooked();
+  const list=future().filter(s=>{const b=bookings.get(s.id);return b&&(b.status==="booked"||b.status==="wait")&&s!==nb}).slice(0,4);
+  $("upList").innerHTML=list.length?list.map(s=>row(s,true)).join(""):'<div class="none" style="margin:8px 0 0"><b>Nothing else booked</b>Your week is wide open.</div>';
 }
 function tick(){
-  const n=new Date();
-  $("sbTime").textContent=n.getHours()+":"+pad(n.getMinutes());
-  $("lockClock").textContent=n.getHours()+":"+pad(n.getMinutes());
-  const s=nextBooked();if(!s)return;
-  const b=bookings.get(s.id),ms=s.at-n;
-  const cd=$("cd");
-  if(cd){
-    const t=Math.max(0,Math.floor(ms/1000)),h=Math.floor(t/3600),m=Math.floor(t%3600/60),sec=t%60;
-    cd.innerHTML=(h>=24?Math.floor(h/24)+'<i>d</i> '+pad(h%24)+'<i>h</i>':pad(h)+'<i>:</i>'+pad(m)+'<i>:</i>'+pad(sec));
-    const openAt=60*60000; // check-in opens 1h before
-    const booked=bookings.get(s.id).bookedAt||new Date(s.at-6*3600000);
-    let p;
-    if(b.checked)p=Math.min(100,50+50*(1-ms/openAt));
-    else if(ms>openAt)p=Math.max(4,50*(1-(ms-openAt)/Math.max(1,(s.at-booked)-openAt)));
-    else p=50;
-    p=Math.max(4,Math.min(100,p));
-    $("pf").style.width=p+"%";$("pk").style.left=p+"%";
-    $("s2").className=(b.checked||ms<=openAt)?"done":"";
-    $("s3").className=b.checked&&ms<=0?"done":"";
-    const btn=$("checkBtn");
-    if(b.checked){btn.className="cta ok";btn.textContent="Checked in · see you at "+hm(s.at)}
-    else if(ms<=openAt){btn.className="cta";btn.textContent="Check in now"}
-    else{const o=new Date(s.at-openAt);btn.className="cta ghost";btn.textContent="Check-in opens "+hm(o)+" · tap to try"}
-    $("cdSub").textContent=b.checked?"you're checked in":"until class starts";
-  }
-  // widget
-  const T=TYPES[s.type],mins=Math.max(0,Math.round(ms/60000));
-  $("wName").textContent=T.name;$("wSub").textContent=dateLabel(s.at)+" "+hm(s.at)+" · Woodford studio";
-  $("wCd").textContent=mins>=1440?Math.floor(mins/1440)+"d":(Math.floor(mins/60)?Math.floor(mins/60)+"h ":"")+(mins%60)+"m";
-  $("ringArc").setAttribute("stroke-dashoffset",String(125.6*Math.min(1,mins/360)));
+  const n=new Date();$("sbTime").textContent=n.getHours()+":"+pad(n.getMinutes());
+  const s=nextBooked(),cd=$("cd");if(!s||!cd)return;
+  const b=bookings.get(s.id),ms=s.at-n,t=Math.max(0,Math.floor(ms/1000));
+  const h=Math.floor(t/3600),m=Math.floor(t%3600/60),sec=t%60;
+  cd.textContent=h>=24?Math.floor(h/24)+"d "+(h%24)+"h":h?h+"h "+pad(m)+"m "+pad(sec)+"s":m+"m "+pad(sec)+"s";
+  const btn=$("checkBtn"),stat=$("hStat");
+  if(b.checked){stat.innerHTML='Checked in<br><span>See you at '+hm(s.at)+'</span>';btn.className="obtn";btn.textContent="Add to calendar";btn.dataset.act="cal"}
+  else if(ms<=CHECKIN){stat.innerHTML='Booked<br><span>Check-in is open</span>';btn.className="obtn solid";btn.textContent="Check in";btn.dataset.act="checkin"}
+  else{stat.innerHTML='Booked<br><span>Check-in opens '+hm(new Date(s.at-CHECKIN))+'</span>';btn.className="obtn";btn.textContent="Add to calendar";btn.dataset.act="cal"}
 }
 
 // ---- CLASSES
-function renderDays(){
-  const out=[];
+function renderClasses(){
+  const n=new Date(),out=[];
   for(let i=0;i<14;i++){
-    const d=new Date(today);d.setDate(d.getDate()+i);const k=dayKey(d);
-    const has=sessions.some(s=>dayKey(s.at)===k&&[...bookings].some(([id,b])=>id===s.id&&(b.status==="booked"||b.status==="wait")));
-    const off=!WEEK[d.getDay()].length;
-    out.push('<button class="day'+(k===st.day?" on":"")+(off?" off":"")+'" data-d="'+k+'"><span>'+(i===0?"Today":DN[d.getDay()])+'</span><b>'+d.getDate()+'</b>'+(has?'<i class="dot"></i>':'')+'</button>');
+    const d=new Date(today);d.setDate(d.getDate()+i);const k=dk(d);
+    const mine=sessions.some(s=>dk(s.at)===k&&bookings.has(s.id)&&["booked","wait"].includes(bookings.get(s.id).status));
+    out.push('<button class="day'+(k===st.day?" on":"")+(WEEK[d.getDay()].length?"":" off")+'" data-d="'+k+'" aria-pressed="'+(k===st.day)+'"><span>'+(i===0?"Today":DN[d.getDay()])+'</span><b>'+d.getDate()+'</b>'+(mine?"<i></i>":"")+'</button>');
   }
   $("days").innerHTML=out.join("");
-  const f=[["all","All"],["sc","Strength"],["bx","Boxing"]];
-  $("filters").innerHTML=f.map(([k,l])=>'<button class="chip'+(st.filter===k?" on":"")+'" data-f="'+k+'">'+l+'</button>').join("");
-}
-function renderClasses(){
-  renderDays();
-  const list=sessions.filter(s=>dayKey(s.at)===st.day&&s.id!=="live"||s.id==="live"&&dayKey(s.at)===st.day).filter(s=>st.filter==="all"||s.type===st.filter);
-  const n=new Date();
-  $("classList").innerHTML=list.length?list.map(s=>s.at<n?rowHTML(s).replace('class="row"','class="row" style="opacity:.45"'):rowHTML(s)).join(""):'<div class="empty"><b>Rest day</b>No classes on Sundays. Recovery counts too.</div>';
+  $("filters").innerHTML=[["all","All"],["sc","Strength"],["bx","Boxing"]].map(([k,l])=>'<button role="tab" aria-selected="'+(st.filter===k)+'" data-f="'+k+'">'+l+'</button>').join("");
+  // the chosen day, then the next days that have classes
+  const start=new Date(st.day+"T00:00:00");let html="",shown=0;
+  for(let i=0;i<14&&shown<4;i++){
+    const d=new Date(start);d.setDate(d.getDate()+i);if(d-today>=14*864e5)break;
+    const list=sessions.filter(s=>dk(s.at)===dk(d)&&(st.filter==="all"||s.type===st.filter));
+    if(!list.length){if(i===0)html+='<h2 class="d dayh">'+dlong(d)+'</h2><div class="none">'+(WEEK[d.getDay()].length?'<b>No '+(st.filter==="bx"?"boxing":"strength")+' today</b>Try another day or show all classes.':'<b>Rest day</b>No classes on Sundays. Recovery counts too.')+'</div>';continue}
+    html+='<h2 class="d dayh">'+(dk(d)===dk(today)?"Today · ":"")+dlong(d)+'</h2><div class="list">'+list.map(s=>row(s)).join("")+'</div>';shown++;
+  }
+  $("classList").innerHTML=html;
 }
 
 // ---- BOOKINGS
@@ -475,112 +492,128 @@ function renderBookings(){
   const n=new Date();
   const all=[...bookings].map(([id,b])=>({s:byId(id),b})).filter(x=>x.s);
   all.forEach(x=>{if(x.s.at<=n&&x.b.status==="booked")x.b.status="done"});
-  const isUp=x=>x.s.at>n&&(x.b.status==="booked"||x.b.status==="wait");
-  let list=st.seg==="up"?all.filter(isUp).sort((a,b)=>a.s.at-b.s.at):all.filter(x=>!isUp(x)).sort((a,b)=>b.s.at-a.s.at);
-  $("segUp").className=st.seg==="up"?"on":"";$("segPast").className=st.seg==="past"?"on":"";
-  $("bookList").innerHTML=list.length?list.map(x=>rowHTML(x.s,true)).join(""):'<div class="empty"><b>No bookings</b>Book a class and it will show up here.</div>';
-  const c=all.filter(x=>x.s.at>n&&(x.b.status==="booked"||x.b.status==="wait")).length;
-  $("badge").textContent=c;$("badge").style.display=c?"grid":"none";
+  const up=x=>x.s.at>n&&(x.b.status==="booked"||x.b.status==="wait");
+  const list=st.bseg==="up"?all.filter(up).sort((a,b)=>a.s.at-b.s.at):all.filter(x=>!up(x)).sort((a,b)=>b.s.at-a.s.at);
+  $("bseg").innerHTML=[["up","Upcoming"],["past","Past & cancelled"]].map(([k,l])=>'<button role="tab" aria-selected="'+(st.bseg===k)+'" data-b="'+k+'">'+l+'</button>').join("");
+  $("bookList").innerHTML=list.length?list.map(x=>row(x.s,true)).join(""):'<div class="none" style="margin:12px 0 0"><b>No bookings</b>Book a class and it shows up here.</div>';
+  const c=all.filter(up).length;$("badge").textContent=c;$("badge").style.display=c?"grid":"none";
 }
-
-// ---- PROFILE
 function renderProfile(){
   const m=[["Jul",4],["Aug",5],["Sep",7],["Oct",6],["Nov",8],["Dec",5]];
-  const max=8;
-  $("months").innerHTML=m.map(([l,v])=>'<div><b style="font:700 13px var(--disp);color:var(--text)">'+v+'</b><i style="height:'+(v/max*70)+'px"></i>'+l+'</div>').join("");
-  const mix=[["Strength",26,"#E41F90"],["Boxing",12,"#FFD166"]];
-  const tot=mix.reduce((a,x)=>a+x[1],0);
-  $("mix").innerHTML=mix.map(([l,v,c])=>'<i style="width:'+(v/tot*100)+'%;background:'+c+'"></i>').join("");
-  $("mixl").innerHTML=mix.map(([l,v,c])=>'<span style="--c:'+c+'">'+l+' '+v+'</span>').join("");
-  const d=new Date();$("lockDate").textContent=DL[d.getDay()]+" "+d.getDate()+" "+MN[d.getMonth()];
-  const sat=upcoming().find(s=>s.at.getDay()===6&&s.type==="bx");
-  if(sat)$("wSpots").textContent=(CAP-sat.taken)+" left";
+  $("months").innerHTML=m.map(([l,v])=>'<div><b>'+v+'</b><i style="height:'+(v/8*78)+'px"></i>'+l+'</div>').join("");
 }
 
-// ---- SHEET
-const sheet=$("sheet"),scrim=$("scrim");
-function openSheet(html){sheet.innerHTML='<div class="grab"></div>'+html;sheet.classList.add("on");scrim.classList.add("on");sheet.scrollTop=0}
-function closeSheet(){sheet.classList.remove("on");scrim.classList.remove("on")}
+// ---- CLASS SHEET
+const sheet=$("sheet"),win=$("win");
+function open(el,html){el.innerHTML=html;el.classList.add("on");const sc=el.querySelector(".scroll");if(sc)sc.scrollTop=0;setTimeout(()=>{const c=el.querySelector("[data-act=close],[data-act=done]");c&&c.focus({preventScroll:true})},460)}
+function closeAll(){sheet.classList.remove("on");win.classList.remove("on");st.late=false}
+function table(s,b){
+  const n=credits.length;
+  const full=CAP-s.taken<=0;
+  const cost=b&&b.status==="booked"?'<div class="v">1 credit<small>Paid</small></div>':
+    (b&&b.status==="wait")||full?'<div class="v">1 credit<small>Only if you get a space</small></div>':'<div class="v">1 credit<small>'+(n?"You have "+n+", so "+(n-1)+" after this":"You have no credits left")+'</small></div>';
+  return '<div class="table"><div><span>Coach</span><div class="v">Fatima</div></div><div><span>Venue</span><div class="v">Woodford studio<small>Broadmead Road, IG8 0AX</small></div></div><div><span>Cost</span>'+cost+'</div></div>';
+}
+const warnIcon='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF56B4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>';
 function showClass(id){
   const s=byId(id);if(!s)return;
-  const T=TYPES[s.type],b=bookings.get(id),left=CAP-s.taken,past=s.at<new Date();
-  let btn;
-  if(past)btn='<button class="cta ghost" disabled>This class has finished</button>';
-  else if(b&&b.status==="booked")btn='<button class="cta ghost" data-act="cancel" data-s="'+id+'">Cancel booking</button><p class="note">Cancel up to 24 hours before to get your credit back.</p>';
-  else if(b&&b.status==="wait")btn='<button class="cta ghost" data-act="leave" data-s="'+id+'">Leave waitlist</button><p class="note">You\'re #'+b.pos+'. We\'ll book you in automatically if a spot opens.</p>';
-  else if(left<=0)btn='<button class="cta" data-act="wait" data-s="'+id+'" style="background:#6b4fd1">Join waitlist</button>';
-  else btn='<button class="cta" data-act="book" data-s="'+id+'">Confirm booking</button><p class="note">Uses 1 of your 8 monthly classes · 5 left after this</p>';
-  openSheet('<div class="sh-type"><i style="background:'+T.c+'"></i>'+T.short+' · '+dateLabel(s.at)+'</div><div class="sh-title">'+T.name+'</div>'+(b?statusPill(b):"")+
-  '<p class="sh-desc" style="margin-top:10px">'+T.desc+'</p>'+
-  '<div class="sh-grid"><div><b>'+hm(s.at)+'</b><span>'+DL[s.at.getDay()]+' '+s.at.getDate()+' '+MN[s.at.getMonth()].slice(0,3)+'</span></div><div><b>'+T.mins+' min</b><span>duration</span></div><div><b>Fatima</b><span>coach</span></div><div><b>Woodford</b><span>IG8 0AX</span></div></div>'+
-  '<div class="spots">'+seatsHTML(s)+(left>0?left+' of 7 spots left':'Class is full')+'</div>'+btn);
+  const T=TYPES[s.type],b=bookings.get(id),left=CAP-s.taken,n=new Date(),past=s.at<n;
+  const cut=new Date(s.at-CUTOFF),late=n>cut;
+  let pill="",warn="",act="";
+  if(b&&b.status==="booked")pill='<span class="k-pill">'+(b.checked?"Checked in":"You're booked")+'</span>';
+  if(b&&b.status==="wait")pill='<span class="k-pill w">Waitlist · #'+b.pos+' in line</span>';
+  if(past){act='<button class="btn" disabled>This class has finished</button>'}
+  else if(b&&b.status==="booked"){
+    warn=late?'<div class="warn" role="note">'+warnIcon+'<div><strong>Too late for a refund</strong>It\'s less than 24 hours to class. If you cancel now, the credit is used.</div></div>'
+             :'<div class="warn calm" role="note">'+warnIcon+'<div><strong>Free to cancel until '+dshort(cut)+', '+hm(cut)+'</strong>You\'ll get your credit back.</div></div>';
+    act=st.late?'<button class="btn danger" data-act="cancel" data-s="'+id+'">Cancel anyway · credit is used</button><button class="btn line" data-act="keep">Keep my place</button>'
+               :'<button class="btn line" data-act="'+(late?"askLate":"cancel")+'" data-s="'+id+'">Cancel booking</button>';
+  }
+  else if(b&&b.status==="wait"){
+    warn='<div class="warn calm" role="note">'+warnIcon+'<div><strong>You\'re #'+b.pos+' in line</strong>If a space opens we\'ll message you. You then have 2 hours to accept it before it goes to the next person.</div></div>';
+    act='<button class="btn line" data-act="leave" data-s="'+id+'">Leave waitlist</button>';
+  }
+  else if(left<=0){
+    warn='<div class="warn calm" role="note">'+warnIcon+'<div><strong>This class is full</strong>Join the waitlist for free. If a space opens you\'ll have 2 hours to accept it, and only then is a credit used.</div></div>';
+    act='<button class="btn" data-act="wait" data-s="'+id+'">Join waitlist · free</button>';
+  }
+  else if(!credits.length){act='<button class="btn" data-act="topup">Top up credits</button><p class="note">You need 1 credit to book.</p>'}
+  else{
+    warn='<div class="warn" role="note">'+warnIcon+'<div><strong>Cancel by '+dshort(cut)+', '+hm(cut)+'</strong>to get your credit back. After that, or if you don\'t turn up, the credit is used and a no-show is a strike.</div></div>';
+    act='<button class="btn" data-act="book" data-s="'+id+'">Book · 1 credit</button>';
+  }
+  open(sheet,'<div class="scroll"><div class="grab"></div><div class="close"><button data-act="close">Close</button></div>'+
+    '<h1 class="d k-title">'+esc(T.name).replace(" &amp; "," &amp;<br>")+'</h1>'+
+    '<div class="d k-when">'+dshort(s.at)+' · '+hm(s.at)+' · '+MINS+' min</div>'+pill+
+    '<div class="k-desc"><p>'+esc(T.blurb)+'</p>'+fig(s.type,112,116)+'</div>'+
+    '<details><summary>Read Fatima\'s full description</summary><p>'+esc(T.desc)+'</p></details>'+
+    '<div class="k-spots">'+seats(s,"sb")+'<div class="num"><b class="d">'+(left>0?left+" of "+CAP:"Full")+'</b><span>'+(left>0?"spaces left":(b&&b.status==="wait"?"you're on the waitlist":"join the waitlist"))+'</span></div></div>'+
+    table(s,b)+warn+'</div><div class="actbar">'+act+'</div>');
 }
-function confirmDone(s,wait){
-  const T=TYPES[s.type],b=bookings.get(s.id);
-  openSheet('<div class="done-wrap"><svg class="tick" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45"/><path d="M30 52l13 13 27-29"/></svg><div class="sh-title">'+(wait?"You're on the waitlist":"You're booked in!")+'</div><p class="sh-desc">'+(wait?"You're #"+b.pos+" in line. We'll notify you the moment a spot opens.":"See you on the mat. We'll remind you an hour before.")+'</p>'+
-  '<div class="ticket"><div><b>'+T.name+'</b><span>'+dateLabel(s.at)+' · '+hm(s.at)+' · Fatima</span></div>'+statusPill(b)+'</div>'+
-  '<button class="cta" data-act="close">Done</button><button class="cta ghost" data-act="goBookings" style="margin-top:10px">View my bookings</button></div>');
-  if(!wait)confetti();
+function showWin(s,wait){
+  const T=TYPES[s.type],b=bookings.get(s.id),n=credits.length;
+  open(win,'<div class="scroll"><div class="head"><h1 class="d">'+(wait?"On the<br>list.":"You’re<br>in.")+'</h1><div class="d cn">'+esc(T.name)+'</div><div class="cw">'+dshort(s.at)+' at '+hm(s.at)+' · Fatima · Woodford studio</div></div>'+
+    '<div class="body">'+(wait?'<p>You\'re #'+b.pos+' in line. If a space opens we\'ll message you, and you\'ll have 2 hours to accept it.</p><p style="margin-top:12px;color:var(--t2);font-size:15px">No credit is used unless you get a space.</p>'
+      :'<p>See you on the mat. We\'ll remind you an hour before class.</p><div class="used"><span>1 credit used</span><span><b>'+n+'</b> <span style="font-weight:600">left</span></span></div><div class="barbell" aria-hidden="true">'+barbell(credits.concat(st.lastUsed?[st.lastUsed]:[]).sort((a,b)=>a-b),credits.concat([st.lastUsed]).sort((a,b)=>a-b).indexOf(st.lastUsed))+'</div><div class="small">We used the credit that expires soonest'+(st.lastUsed?" ("+dshort(st.lastUsed)+")":"")+'.</div>')+
+    '</div></div><div class="actbar"><button class="btn line" data-act="cal">Add to calendar</button><button class="btn" data-act="done">Done</button></div>');
 }
 
-// ---- confetti
-function confetti(){
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  const cv=$("conf"),r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;
-  cv.width=r.width*dpr;cv.height=r.height*dpr;const ctx=cv.getContext("2d");ctx.scale(dpr,dpr);
-  const cols=["#E41F90","#FF56B4","#FFD166","#ffffff","#B69CFF"];
-  const ps=Array.from({length:120},()=>({x:r.width/2,y:r.height*.55,vx:(Math.random()-.5)*9,vy:-Math.random()*11-4,s:Math.random()*6+4,c:cols[Math.random()*cols.length|0],a:Math.random()*6,va:(Math.random()-.5)*.3}));
-  let f=0;
-  (function step(){
-    ctx.clearRect(0,0,r.width,r.height);
-    for(const p of ps){p.vy+=.32;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore()}
-    if(++f<110)requestAnimationFrame(step);else ctx.clearRect(0,0,r.width,r.height);
-  })();
-}
 let tt;
-function toast(t){const el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),2200)}
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),2400)}
 
 // ---- nav
 function go(v){
-  st.view=v;try{localStorage.setItem("eh-view",v)}catch(e){}
+  st.view=v;try{sessionStorage.setItem("eh2-view",v)}catch(e){}
   document.querySelectorAll(".view").forEach(el=>el.classList.toggle("on",el.id==="v-"+v));
-  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
-  $("views").scrollTop=0;
-  renderAll();
+  document.querySelectorAll("#tabs button").forEach(b=>{const on=b.dataset.v===v;b.classList.toggle("on",on);on?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")});
+  $("views").scrollTop=0;renderAll();
 }
-function renderAll(){renderHero();renderUp();renderClasses();renderBookings();renderProfile();tick()}
+function renderAll(){renderHero();renderCredits();renderUp();renderClasses();renderBookings();renderProfile();tick()}
 
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(b.dataset.v)});
+$("bell").addEventListener("click",()=>{$("bellDot").style.display="none";toast("Fatima: New Saturday boxing spaces added. See you there!")});
 $("views").addEventListener("click",e=>{
-  const d=e.target.closest("[data-d]");if(d){st.day=d.dataset.d;renderClasses();return}
-  const f=e.target.closest("[data-f]");if(f){st.filter=f.dataset.f;renderClasses();return}
-  const g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}
-  if(e.target.closest("#segUp")){st.seg="up";renderBookings();return}
-  if(e.target.closest("#segPast")){st.seg="past";renderBookings();return}
-  if(e.target.closest("#checkBtn")){
-    const s=nextBooked();if(!s)return;const b=bookings.get(s.id);
-    if(!b.checked){b.checked=true;renderHero();toast("Checked in for "+hm(s.at)+" · enjoy your class")}
+  const t=e.target;
+  const d=t.closest("[data-d]");if(d){st.day=d.dataset.d;renderClasses();return}
+  const f=t.closest("[data-f]");if(f){st.filter=f.dataset.f;renderClasses();return}
+  const bs=t.closest("[data-b]");if(bs){st.bseg=bs.dataset.b;renderBookings();return}
+  const g=t.closest("[data-go]");if(g){go(g.dataset.go);return}
+  const btn=t.closest("#checkBtn");
+  if(btn){
+    const s=nextBooked();if(!s)return;
+    if(btn.dataset.act==="checkin"){bookings.get(s.id).checked=true;renderAll();toast("Checked in for "+hm(s.at)+". Enjoy your class!")}
+    else toast("Added to your calendar");
     return;
   }
-  const r=e.target.closest("[data-s]");if(r&&r.classList.contains("row")){showClass(r.dataset.s);return}
-  if(e.target.closest(".hero")&&$("hero").dataset.s&&!e.target.closest("button"))showClass($("hero").dataset.s);
+  const r=t.closest(".cls[data-s]");if(r){showClass(r.dataset.s);return}
+  const h=t.closest(".hero[data-s]");if(h)showClass(h.dataset.s);
 });
-sheet.addEventListener("click",e=>{
+function onAct(e){
   const a=e.target.closest("[data-act]");if(!a)return;
   const s=a.dataset.s?byId(a.dataset.s):null;
   switch(a.dataset.act){
-    case"book":bookings.set(s.id,{status:"booked",bookedAt:new Date()});s.taken++;renderAll();confirmDone(s,false);break;
-    case"wait":bookings.set(s.id,{status:"wait",pos:1+rnd(s.id)%3});renderAll();confirmDone(s,true);break;
-    case"cancel":bookings.set(s.id,{status:"cancelled"});s.taken=Math.max(0,s.taken-1);renderAll();closeSheet();toast("Booking cancelled · class returned to your plan");break;
-    case"leave":bookings.delete(s.id);renderAll();closeSheet();toast("You've left the waitlist");break;
-    case"close":closeSheet();break;
-    case"goBookings":closeSheet();st.seg="up";go("bookings");break;
+    case"book":{
+      sortCr();st.lastUsed=credits.shift();
+      bookings.set(s.id,{status:"booked"});s.taken++;renderAll();sheet.classList.remove("on");showWin(s,false);break}
+    case"wait":bookings.set(s.id,{status:"wait",pos:1+rnd(s.id)%3});renderAll();sheet.classList.remove("on");showWin(s,true);break;
+    case"askLate":st.late=true;showClass(s.id);break;
+    case"keep":st.late=false;showClass(a.closest(".layer").querySelector("[data-s]")?.dataset.s||"");break;
+    case"cancel":{
+      const late=new Date()>new Date(s.at-CUTOFF);
+      bookings.set(s.id,{status:late?"late":"cancelled"});s.taken=Math.max(0,s.taken-1);
+      if(!late){credits.push(addDays(30));}
+      renderAll();closeAll();toast(late?"Cancelled. The credit was used.":"Cancelled. Your credit is back.");break}
+    case"leave":bookings.delete(s.id);renderAll();closeAll();toast("You've left the waitlist");break;
+    case"topup":toast("Top-ups and memberships are paid by card or Direct Debit");break;
+    case"cal":toast("Added to your calendar");break;
+    case"close":closeAll();break;
+    case"done":closeAll();go("home");break;
   }
-});
-scrim.addEventListener("click",closeSheet);
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
+}
+sheet.addEventListener("click",onAct);win.addEventListener("click",onAct);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
 
-const h=new Date().getHours();$("greet").textContent=h<12?"Good morning":h<18?"Good afternoon":"Good evening";
+const hr=new Date().getHours();$("greet").textContent=(hr<12?"Morning":hr<18?"Afternoon":"Evening")+", Amira";
 go(st.view);
 setInterval(tick,1000);
 }
