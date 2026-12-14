@@ -8,7 +8,7 @@
 <meta name="description" content="A clickable phone prototype of the Empower Her Club booking app: browse Fatima's strength and boxing classes, book with credits, join a waitlist and check in.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,700..900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0E0D0F;--ink:#0E0D0F;--text:#F4EFEA;--t2:#ABA3AE;--dim:#3A353D;--bar:#6E6772;--card:#1A181C;--seg:#1F1C22;--line:rgba(244,239,234,.14);--pink:#E41F90;--hot:#FF56B4;--ease:cubic-bezier(.2,.75,.25,1)}
 *{box-sizing:border-box;min-width:0}
@@ -17,13 +17,13 @@ body{margin:0;background:#060507;color:var(--text);font:16px/1.4 -apple-system,B
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 a{color:var(--hot)}
-.d{font-family:"Big Shoulders Display","Arial Narrow",sans-serif;text-transform:uppercase}
+.d{font-family:"Archivo",system-ui,sans-serif;font-stretch:100%;text-transform:uppercase;letter-spacing:-.01em}
 
 /* stage */
 .stage{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:56px;padding:32px max(16px,4vw)}
 .intro{justify-self:end;max-width:330px}
 .intro img{width:72px;display:block}
-.intro h1{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:64px;line-height:.86;text-transform:uppercase;margin:18px 0 14px}
+.intro h1{font-family:"Archivo",system-ui,sans-serif;font-weight:900;font-size:52px;line-height:.95;letter-spacing:-.02em;text-transform:uppercase;margin:18px 0 14px}
 .intro h1 span{color:var(--pink)}
 .intro p{color:var(--t2);margin:0 0 10px}
 .intro small{color:var(--bar);font-size:13px}
@@ -60,12 +60,12 @@ a{color:var(--hot)}
 .round .dot{position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:50%;background:var(--pink);border:2px solid var(--bg)}
 .hero{position:relative;background:var(--pink);color:var(--ink);padding:18px 20px 16px;cursor:pointer}
 .hero .fig{position:absolute;right:10px;top:14px}
-.hero .big{font-weight:900;line-height:.82;letter-spacing:-1px}
-.hero .rest{font-size:38px;line-height:.9;font-weight:900}
-.hero .when{margin-top:10px;font-size:24px;line-height:26px;font-weight:800}
+.hero .big{font-weight:900;line-height:.9;letter-spacing:-.02em}
+.hero .rest{font-size:26px;line-height:1;font-weight:900;margin-top:2px}
+.hero .when{margin-top:12px;font-size:17px;line-height:22px;font-weight:800}
 .hero .with{margin-top:4px;font-size:15px;line-height:20px;font-weight:500}
 .hero .cd{margin-top:10px;font-size:15px;font-weight:600}
-.hero .cd b{font-family:"Big Shoulders Display",sans-serif;font-size:30px;font-weight:900;font-variant-numeric:tabular-nums;margin-left:4px}
+.hero .cd b{font-family:"Archivo",system-ui,sans-serif;font-size:24px;font-weight:900;font-variant-numeric:tabular-nums;margin-left:4px}
 .hero .foot{margin-top:12px;padding-top:12px;border-top:1.5px solid rgba(14,13,15,.35);display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;line-height:20px;font-weight:600}
 .hero .foot span{font-weight:500}
 .obtn{height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--ink);color:var(--ink);font-size:15px;font-weight:700;white-space:nowrap;flex:none}
@@ -73,7 +73,7 @@ a{color:var(--hot)}
 .hero.empty{cursor:default}
 .credits{margin:18px 20px 0;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .credits .row1{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.credits .n{font-size:44px;line-height:44px;font-weight:900}
+.credits .n{font-size:38px;line-height:40px;font-weight:900}
 .credits .exp{font-size:15px;color:var(--hot);font-weight:600}
 .barbell{margin-top:12px;height:48px;display:flex;align-items:center}
 .barbell .cap{width:10px;height:18px;background:var(--bar);border-radius:2px;flex:none}
@@ -88,28 +88,28 @@ a{color:var(--hot)}
 .list{padding:0 20px}
 .cls{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);width:100%;text-align:left;color:var(--text)}
 .cls:last-child{border-bottom:0}
-.cls .t{width:58px;flex:none;font-size:28px;line-height:28px;font-weight:800}
+.cls .t{width:62px;flex:none;font-size:20px;line-height:24px;font-weight:800}
 .cls .m{flex:1}
-.cls .nm{font-size:22px;line-height:23px;font-weight:800}
+.cls .nm{font-size:15px;line-height:19px;font-weight:800}
 .cls .meta{font-size:13px;color:var(--t2);margin-top:2px}
 .cls .r{text-align:right;min-width:72px;flex:none}
-.cls .st{font-size:18px;line-height:20px;font-weight:800}
+.cls .st{font-size:13px;line-height:18px;font-weight:800}
 .cls.past{opacity:.4}
 .cls.cx .nm{text-decoration:line-through;text-decoration-thickness:2px;color:var(--t2)}
 .seats{display:flex;gap:2px;justify-content:flex-end;margin-top:4px}
 .seats i{width:5px;height:20px;border-radius:1.5px;background:var(--dim)}
 .seats i.f{background:var(--text)}
-.dayh{margin:18px 20px 0;display:flex;align-items:center;gap:10px;font-size:18px;line-height:22px;font-weight:800}
+.dayh{margin:20px 20px 0;display:flex;align-items:center;gap:10px;font-size:14px;line-height:20px;font-weight:800}
 .dayh::after{content:"";flex:1;height:2px;background:var(--pink)}
 .none{margin:12px 20px 0;padding:26px 18px;border:1.5px dashed var(--line);border-radius:12px;text-align:center;color:var(--t2);font-size:15px}
-.none b{display:block;color:var(--text);font-family:"Big Shoulders Display",sans-serif;font-size:24px;font-weight:900;text-transform:uppercase;margin-bottom:2px}
+.none b{display:block;color:var(--text);font-family:"Archivo",system-ui,sans-serif;font-size:18px;font-weight:900;text-transform:uppercase;margin-bottom:2px}
 
 /* classes */
 .days{display:flex;gap:6px;padding:14px 20px 2px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding:0 20px}
 .days::-webkit-scrollbar{display:none}
 .day{width:44px;height:60px;flex:none;border-radius:12px;border:1px solid rgba(244,239,234,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;scroll-snap-align:start;position:relative}
 .day span{font-size:12px;font-weight:600}
-.day b{font-family:"Big Shoulders Display",sans-serif;font-size:22px;line-height:24px;font-weight:800}
+.day b{font-family:"Archivo",system-ui,sans-serif;font-size:18px;line-height:24px;font-weight:800}
 .day.on{background:var(--pink);border-color:var(--pink);color:var(--ink)}
 .day.off{opacity:.4}
 .day i{position:absolute;bottom:5px;width:5px;height:5px;border-radius:50%;background:var(--hot)}
@@ -121,13 +121,13 @@ a{color:var(--hot)}
 /* profile */
 .poster{margin:16px 20px 0;background:var(--pink);color:var(--ink);padding:18px 18px 16px;position:relative;overflow:hidden}
 .poster .who{font-size:15px;font-weight:600}
-.poster .nm{font-size:56px;line-height:.85;font-weight:900;margin-top:6px}
+.poster .nm{font-size:40px;line-height:1;font-weight:900;margin-top:6px}
 .poster .stats{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;margin-top:16px;border-top:1.5px solid rgba(14,13,15,.35);padding-top:12px}
-.poster .stats b{display:block;font-family:"Big Shoulders Display",sans-serif;font-size:44px;line-height:40px;font-weight:900}
+.poster .stats b{display:block;font-family:"Archivo",system-ui,sans-serif;font-size:34px;line-height:38px;font-weight:900}
 .poster .stats span{font-size:13px;font-weight:600}
 .months{display:flex;align-items:flex-end;gap:10px;height:130px;padding:0 20px}
 .months div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:100%;font-size:12px;color:var(--t2);font-weight:600}
-.months div b{font-family:"Big Shoulders Display",sans-serif;font-size:18px;color:var(--text);font-weight:800}
+.months div b{font-family:"Archivo",system-ui,sans-serif;font-size:15px;color:var(--text);font-weight:800}
 .months i{width:100%;max-width:34px;border-radius:3px;background:var(--dim)}
 .months div:last-child i{background:var(--pink)}
 .strikes{display:flex;gap:8px;margin-top:10px}
@@ -157,8 +157,8 @@ a{color:var(--hot)}
 @media(max-width:480px){.grab{margin-top:max(10px,calc(env(safe-area-inset-top) + 8px))}}
 .close{display:flex;justify-content:flex-end;padding:0 20px;margin-top:4px}
 .close button{height:44px;color:var(--hot);font-size:17px;font-weight:600}
-.k-title{margin:0 20px;font-size:58px;line-height:.86;font-weight:900;letter-spacing:-.5px}
-.k-when{margin:10px 20px 0;font-size:24px;line-height:26px;font-weight:800;color:var(--hot)}
+.k-title{margin:0 20px;font-size:36px;line-height:1;font-weight:900;letter-spacing:-.02em}
+.k-when{margin:10px 20px 0;font-size:17px;line-height:22px;font-weight:800;color:var(--hot)}
 .k-pill{display:inline-block;margin:12px 20px 0;padding:5px 12px;border-radius:14px;font-size:14px;font-weight:700;background:var(--hot);color:var(--ink)}
 .k-pill.w{background:var(--dim);color:var(--text)}
 .k-desc{display:flex;gap:12px;align-items:flex-end;margin:14px 20px 0}
@@ -172,7 +172,7 @@ details p{margin:4px 0 0;line-height:21px}
 .k-spots .sb i{width:12px;height:48px;border-radius:3px;background:var(--dim)}
 .k-spots .sb i.f{background:var(--text)}
 .k-spots .num{text-align:right}
-.k-spots .num b{display:block;font-size:40px;line-height:38px;font-weight:900}
+.k-spots .num b{display:block;font-size:30px;line-height:34px;font-weight:900}
 .k-spots .num span{font-size:13px;color:var(--t2)}
 .layer .table{margin-top:16px}
 .warn{margin:14px 20px 0;display:flex;gap:12px;padding:14px 16px;border-radius:12px;border:1.5px solid var(--pink);background:rgba(228,31,144,.1);font-size:14px;line-height:20px}
@@ -188,16 +188,16 @@ details p{margin:4px 0 0;line-height:21px}
 
 /* you're in */
 .win .head{background:var(--pink);color:var(--ink);padding:max(96px,calc(env(safe-area-inset-top) + 50px)) 20px 24px;overflow:hidden}
-.win h1{margin:0;font-size:128px;line-height:.8;font-weight:900;letter-spacing:-1px}
+.win h1{margin:0;font-size:84px;line-height:.92;font-weight:900;letter-spacing:-.03em}
 .win.on h1{animation:slam .5s cubic-bezier(.2,1.4,.4,1) both .15s}
 @keyframes slam{from{transform:scale(1.5) translateY(-20px);opacity:0}to{transform:none;opacity:1}}
-.win .cn{margin-top:16px;font-size:26px;line-height:28px;font-weight:800}
+.win .cn{margin-top:18px;font-size:20px;line-height:24px;font-weight:800}
 .win .cw{margin-top:4px;font-size:16px;line-height:21px;font-weight:500}
 .win .body{padding:22px 20px 0}
 .win .body p{margin:0;font-size:17px;line-height:24px}
 .win .used{margin-top:22px;display:flex;align-items:baseline;justify-content:space-between}
 .win .used span:first-child{font-size:15px;font-weight:600;color:var(--t2)}
-.win .used b{font-family:"Big Shoulders Display",sans-serif;font-size:30px;font-weight:900}
+.win .used b{font-family:"Archivo",system-ui,sans-serif;font-size:26px;font-weight:900}
 .small{font-size:13px;color:var(--t2);margin-top:6px}
 
 .toast{position:absolute;left:50%;top:max(58px,calc(env(safe-area-inset-top) + 10px));transform:translate(-50%,-160%);background:var(--text);color:var(--ink);border-radius:22px;padding:11px 18px;font-size:14px;font-weight:700;z-index:30;transition:transform .4s var(--ease),opacity .3s;opacity:0;max-width:calc(100% - 40px);text-align:center}
@@ -432,11 +432,11 @@ const nextBooked=()=>future().find(s=>{const b=bookings.get(s.id);return b&&b.st
 function splitName(n){const i=n.indexOf(" & ");return i<0?[n,""]:[n.slice(0,i),n.slice(i+1)]}
 function renderHero(){
   const s=nextBooked(),el=$("hero");
-  if(!s){el.className="hero empty";el.removeAttribute("data-s");el.innerHTML='<div class="d big" style="font-size:76px">Nothing</div><div class="d rest">booked yet</div><div class="with" style="margin-top:10px">Pick a class and your countdown starts here.</div><div class="foot"><span></span><button class="obtn solid" data-go="classes">Browse classes</button></div>';return}
+  if(!s){el.className="hero empty";el.removeAttribute("data-s");el.innerHTML='<div class="d big" style="font-size:50px">Nothing</div><div class="d rest">booked yet</div><div class="with" style="margin-top:10px">Pick a class and your countdown starts here.</div><div class="foot"><span></span><button class="obtn solid" data-go="classes">Browse classes</button></div>';return}
   const T=TYPES[s.type],[a,b]=splitName(T.name);
   el.className="hero";el.dataset.s=s.id;
   el.innerHTML='<div class="fig">'+(s.type==="bx"?boxer("#0E0D0F"):lifter(96,99,{c:"#0E0D0F",plate:"#F4EFEA",hole:"#0E0D0F",floor:"rgba(14,13,15,.35)",sweat:"#F4EFEA"}))+'</div>'+
-    '<div class="d big" style="font-size:'+(a.length>6?66:92)+'px">'+esc(a)+'</div><div class="d rest">'+esc(b)+'</div>'+
+    '<div class="d big" style="font-size:'+(a.length>6?44:56)+'px">'+esc(a)+'</div><div class="d rest">'+esc(b)+'</div>'+
     '<div class="d when">'+rel(s.at)+' · '+hm(s.at)+' · '+MINS+' min</div><div class="with">With Fatima · Woodford studio</div>'+
     '<div class="cd" id="cdLine">Starts in <b id="cd">--</b></div>'+
     '<div class="foot"><div id="hStat"></div><button class="obtn" id="checkBtn"></button></div>';
